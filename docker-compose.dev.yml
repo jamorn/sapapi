@@ -1,0 +1,28 @@
+version: '3.8'
+
+services:
+  sapapi-dev:
+    build:
+      context: .
+      dockerfile: Dockerfile.dev
+    container_name: sapapi_dev
+    ports:
+      - "8000:8000"
+    environment:
+      - ENV=development
+      - DEBUG=true
+      - LOG_LEVEL=DEBUG
+      - APP_NAME=SAP API Development
+    env_file:
+      - .env
+    volumes:
+      - ./app:/app/app          # Mount source code for hot reload
+      - ./tests:/app/tests      # Mount tests
+      - ./logs:/app/logs        # Mount logs directory
+      - ./scripts:/app/scripts  # Mount scripts
+    networks:
+      - sapapi-dev-network
+
+networks:
+  sapapi-dev-network:
+    driver: bridge
